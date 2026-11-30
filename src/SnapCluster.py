@@ -33,7 +33,7 @@ class SnapCluster:
         self.P=A
         self.mini=mini
         self.maxi=maxi
-        self.BoxVolumeList=[(mini[0]+a*delta[0],mini[1]+b*delta[1]) for a,b in list(Box.keys())]
+        #self.BoxVolumeList=[(mini[0]+a*delta[0],mini[1]+b*delta[1]) for a,b in list(Box.keys())]
         self.delta=delta
         self.M=M
         

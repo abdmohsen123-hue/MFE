@@ -5,7 +5,7 @@ from matplotlib.cm import ScalarMappable
 from matplotlib.widgets import Slider
 from matplotlib.lines import Line2D
 
-def plot_disctrized_phase_space(Data,Disctrize_box_size=10):
+def plot_disctrized_phase_space(Data,Data_0,Disctrize_box_size=10):
     Nd=Disctrize_box_size
     x=Data.copy()      
     mini = np.min(x, axis=0)        #Extract minimum value of all physical variables 
@@ -46,9 +46,11 @@ def plot_disctrized_phase_space(Data,Disctrize_box_size=10):
                 ax.plot([j, j], [i, i+1], linewidth=1,c=color)
                 ax.plot([j+1, j+1], [i, i+1], linewidth=1,c=color)
                 
-                ax.text(j + 0.5, i + 0.5, str(int(it)), color='black', ha='center', va='center', fontsize=140/Nd)
+                ax.text(j + 0.5, i + 0.5, str(int(it)), color='blue', ha='center', va='center', fontsize=140/Nd)
                 ax.scatter(j + 0.5, i + 0.5, s=1000/Nd, color=color_map[i,j], alpha=1,marker="s")
                 it+=1
+    #ax.plot((x[:, 1]-mini[1])/delta[1], (x[:, 0]-mini[0])/delta[0],c="black",linewidth=0.5)
+    ax.plot((Data_0[:, 1]-mini[1])/delta[1], (Data_0[:, 0]-mini[0])/delta[0],c="red",linewidth=0.5)
     ax.set_xlabel("Δk",fontsize=14)
     ax.set_ylabel("Δε",fontsize=14)
     #ax.set_title(f"Partitioning of the k-ε space")
